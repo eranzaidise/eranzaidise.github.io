@@ -526,6 +526,66 @@
       .affiliation-bar { padding: 0.45rem 0.5rem; }
       .nav-links li a { padding: 0 0.3rem; }
     }
+
+    /* ══════════════════════════════
+       GENTLE MOTION
+       Hover effects need a mouse; all movement is off for visitors
+       who ask their device for reduced motion.
+    ══════════════════════════════ */
+    .nav-links li a { position: relative; }
+    .nav-links li a::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+      background: var(--teal); transform: scaleX(0); transform-origin: left;
+    }
+    .nav-links li a.active::after { display: none; }
+    .card { position: relative; }
+    .card::before {
+      content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px;
+      background: var(--teal); transform: scaleX(0); transform-origin: left;
+    }
+    .hero-text { position: relative; overflow: hidden; isolation: isolate; }
+    .hero-text::before, .hero-text::after {
+      content: ''; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;
+    }
+    .hero-text::before { width: 380px; height: 380px; right: -130px; top: -170px; background: var(--sky); opacity: 0.75; }
+    .hero-text::after { width: 230px; height: 230px; right: 60px; bottom: -150px; border: 26px solid var(--sky); opacity: 0.6; }
+
+    @media (hover: hover) {
+      .nav-links li a:hover::after, .card:hover::before { transform: scaleX(1); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .nav-links li a::after, .card::before { transition: transform 0.28s ease; }
+      .card > * { transition: transform 0.28s ease; }
+      .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(42,63,95,0.18); }
+      .pub-item { transition: transform 0.25s ease; }
+
+      .hero-text > * { animation: rise 0.7s ease backwards; }
+      .hero-text > :nth-child(2) { animation-delay: 0.08s; }
+      .hero-text > :nth-child(3) { animation: draw 0.7s ease 0.3s backwards; transform-origin: left; }
+      .hero-text > :nth-child(4) { animation-delay: 0.24s; }
+      .hero-text > :nth-child(5) { animation-delay: 0.34s; }
+      .hero-text::before { animation: drift 16s ease-in-out infinite alternate; }
+      .hero-text::after { animation: drift 20s ease-in-out infinite alternate-reverse; }
+      .hero-photo { overflow: hidden; }
+      .hero-photo img { animation: settle 6s ease-out backwards; }
+
+      .motion .reveal { opacity: 0; }
+      .motion .reveal.in { opacity: 1; animation: rise 0.7s ease var(--wait, 0s) backwards; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+      .card:hover > * { transform: translateY(-5px); }
+      .pub-item:hover { transform: translateX(6px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print { .motion .reveal { opacity: 1; } }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+    @keyframes draw { from { transform: scaleX(0); } }
+    @keyframes settle { from { transform: scale(1.09); } }
+    @keyframes drift { to { transform: translate(-46px, 30px); } }
   </style>
 </head>
 <body>
@@ -652,6 +712,27 @@
       <a href="contact.html">Contact</a>
     </nav>
   </footer>
+
+  <script>
+    // Fade sections in as they are scrolled into view. Without this script everything is simply visible.
+    if ('IntersectionObserver' in window) {
+      const items = document.querySelectorAll('.about-block, .card, .section-header, .pub-item');
+      const seen = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in');
+          seen.unobserve(entry.target);
+        });
+      }, { threshold: 0.12 });
+      items.forEach(item => {
+        const place = [...item.parentElement.children].indexOf(item);
+        item.style.setProperty('--wait', Math.min(place, 3) * 0.1 + 's');
+        item.classList.add('reveal');
+        seen.observe(item);
+      });
+      document.documentElement.classList.add('motion');
+    }
+  </script>
 
 </body>
 </html>
