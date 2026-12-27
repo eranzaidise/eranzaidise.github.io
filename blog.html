@@ -17,6 +17,7 @@
       --blue:      #1a6fa8;
       --blue-light:#3a8fc4;
       --teal:      #00a3b4;
+      --teal-text: #007582;  /* small teal text */
       --sky:       #ddf0f5;
       --pale:      #f5f8fb;
       --white:     #ffffff;
@@ -65,7 +66,7 @@
       font-weight: 500;
       text-decoration: none;
     }
-    .affiliation-bar a:hover { text-decoration: underline; color: var(--teal); }
+    .affiliation-bar a:hover { text-decoration: underline; color: var(--teal-text); }
 
     /* ── Nav ── */
     nav {
@@ -128,7 +129,7 @@
       font-weight: 500;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--teal);
+      color: var(--teal-text);
       margin-bottom: 0.8rem;
     }
     .page-banner h1 {
@@ -189,7 +190,7 @@
       color: var(--muted);
       transition: all 0.15s;
     }
-    .filter-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .filter-btn:hover { border-color: var(--teal); color: var(--teal-text); }
     .filter-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
     .filter-btn[data-cat="research"].active    { background: var(--cat-research); border-color: var(--cat-research); }
     .filter-btn[data-cat="teaching"].active    { background: var(--cat-teaching); border-color: var(--cat-teaching); }
@@ -280,7 +281,7 @@
       text-transform: uppercase;
       color: var(--blue);
     }
-    .post-card:hover .post-card-footer { color: var(--teal); }
+    .post-card:hover .post-card-footer { color: var(--teal-text); }
 
     /* ── Archive section ── */
     .archive-divider {
@@ -386,8 +387,23 @@
       .recent-grid { grid-template-columns: 1fr; }
       .archive-item { grid-template-columns: 5rem 1fr; }
       .archive-tag-wrap { display: none; }
-      .nav-name { display: none; }
       footer { margin: 0 1rem 1rem; padding: 1.5rem; border-radius: 12px; flex-direction: column; gap: 1rem; }
+    }
+
+    /* Phones: name on its own row, menu links on the row below */
+    @media (max-width: 760px) {
+      .affiliation-bar { padding: 0.45rem 1rem; flex-wrap: wrap; justify-content: center; gap: 0 0.35rem; }
+      .affiliation-bar a, .affiliation-bar span { font-size: 0.72rem; letter-spacing: 0.01em; }
+      nav:not(.footer-links) { flex-direction: column; height: auto; padding: 0.55rem 0.5rem 0; }
+      .nav-links { width: 100%; justify-content: center; flex-wrap: wrap; }
+      .nav-links li a { padding: 0 0.45rem; height: 44px; line-height: 44px; font-size: 0.75rem; letter-spacing: 0.04em; }
+      footer .footer-links { height: auto; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1.2rem; box-shadow: none; }
+    }
+
+    /* Narrow phones: tighter spacing so the menu stays on one line */
+    @media (max-width: 385px) {
+      .affiliation-bar { padding: 0.45rem 0.5rem; }
+      .nav-links li a { padding: 0 0.3rem; }
     }
   </style>
 </head>

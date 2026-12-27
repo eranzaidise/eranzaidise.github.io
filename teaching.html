@@ -17,6 +17,7 @@
       --blue:      #1a6fa8;
       --blue-light:#3a8fc4;
       --teal:      #00a3b4;
+      --teal-text: #007582;  /* small teal text */
       --sky:       #ddf0f5;
       --pale:      #f5f8fb;
       --white:     #ffffff;
@@ -73,7 +74,7 @@
 
     .affiliation-bar a:hover {
       text-decoration: underline;
-      color: var(--teal);
+      color: var(--teal-text);
     }
 
     /* ── Nav ── */
@@ -140,7 +141,7 @@
       font-weight: 500;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--teal);
+      color: var(--teal-text);
       margin-bottom: 0.8rem;
     }
 
@@ -210,7 +211,7 @@
       font-weight: 600;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--teal);
+      color: var(--teal-text);
       margin-bottom: 1rem;
     }
 
@@ -309,7 +310,7 @@
     }
 
     .semester-tab.active {
-      color: var(--teal);
+      color: var(--teal-text);
       border-bottom-color: var(--teal);
     }
 
@@ -371,12 +372,12 @@
       text-transform: uppercase;
       border-radius: 2px;
       background: var(--sky);
-      color: var(--teal);
+      color: var(--teal-text);
       vertical-align: middle;
     }
 
     .course-type-tag.tag-seminar { background: #eaf0f8; color: var(--navy-mid); }
-    .course-type-tag.tag-lecture { background: var(--sky); color: var(--teal); }
+    .course-type-tag.tag-lecture { background: var(--sky); color: var(--teal-text); }
 
     .course-students {
       font-size: 0.93rem;
@@ -497,10 +498,25 @@
       .page-body { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
       .sidebar { position: static; border-right: none; padding-right: 0; border-bottom: 1px solid var(--rule); padding-bottom: 1.5rem; margin-bottom: 2rem; }
       .main-content { padding-left: 0; }
-      .nav-name { display: none; }
       footer { margin: 0 1rem 1rem; padding: 1.5rem; border-radius: 12px; flex-direction: column; gap: 1rem; }
       .course-table thead th:nth-child(3),
       .course-table tbody td:nth-child(3) { display: none; }
+    }
+
+    /* Phones: name on its own row, menu links on the row below */
+    @media (max-width: 760px) {
+      .affiliation-bar { padding: 0.45rem 1rem; flex-wrap: wrap; justify-content: center; gap: 0 0.35rem; }
+      .affiliation-bar a, .affiliation-bar span { font-size: 0.72rem; letter-spacing: 0.01em; }
+      nav:not(.footer-links) { flex-direction: column; height: auto; padding: 0.55rem 0.5rem 0; }
+      .nav-links { width: 100%; justify-content: center; flex-wrap: wrap; }
+      .nav-links li a { padding: 0 0.45rem; height: 44px; line-height: 44px; font-size: 0.75rem; letter-spacing: 0.04em; }
+      footer .footer-links { height: auto; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1.2rem; box-shadow: none; }
+    }
+
+    /* Narrow phones: tighter spacing so the menu stays on one line */
+    @media (max-width: 385px) {
+      .affiliation-bar { padding: 0.45rem 0.5rem; }
+      .nav-links li a { padding: 0 0.3rem; }
     }
   </style>
 </head>
