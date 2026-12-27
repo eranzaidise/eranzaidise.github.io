@@ -19,6 +19,8 @@
       --blue:      #1a6fa8;
       --blue-light:#3a8fc4;
       --teal:      #00a3b4;
+      --teal-text: #007582;  /* small teal text on white */
+      --teal-on-navy: #70d8e4;  /* small teal text on dark blue */
       --sky:       #ddf0f5;
       --pale:      #f5f8fb;
       --white:     #ffffff;
@@ -71,7 +73,7 @@
 
     .affiliation-bar a:hover {
       text-decoration: underline;
-      color: var(--teal);
+      color: var(--teal-text);
     }
 
     /* ══════════════════════════════
@@ -135,7 +137,7 @@
     ══════════════════════════════ */
     .hero {
       display: grid;
-      grid-template-columns: 1fr 440px;
+      grid-template-columns: 1fr clamp(340px, 38vw, 520px);
       margin: 1.5rem 2rem;
       border-radius: 16px;
       overflow: hidden;
@@ -148,7 +150,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 4.5rem 4.5rem 4.5rem 5rem;
+      padding: 2.75rem 3rem 2.75rem 5rem;
       border-right: 1px solid var(--rule);
     }
 
@@ -157,13 +159,13 @@
       font-weight: 600;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--teal);
-      margin-bottom: 1.2rem;
+      color: var(--teal-text);
+      margin-bottom: 0.9rem;
     }
 
     .hero-name {
       font-family: var(--serif);
-      font-size: clamp(3rem, 5vw, 5.2rem);
+      font-size: clamp(2.4rem, 4.4vw, 4.2rem);
       font-weight: 400;
       line-height: 1.06;
       color: var(--navy);
@@ -171,7 +173,8 @@
     }
 
     .hero-name .phd {
-      font-size: 1.2rem;
+      font-size: 0.42em;
+      white-space: nowrap;
       font-style: italic;
       color: var(--muted);
       font-weight: 400;
@@ -181,7 +184,7 @@
       width: 44px;
       height: 3px;
       background: var(--teal);
-      margin: 1.4rem 0;
+      margin: 1rem 0 1.2rem;
     }
 
     .hero-tagline {
@@ -200,7 +203,7 @@
     .hero-actions {
       display: flex;
       gap: 0.9rem;
-      margin-top: 2.6rem;
+      margin-top: 1.8rem;
       flex-wrap: wrap;
     }
 
@@ -238,8 +241,12 @@
     }
 
     .hero-photo img {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
+      object-position: 15% 50%;
       display: block;
     }
 
@@ -342,7 +349,7 @@
       font-weight: 600;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--teal);
+      color: var(--teal-on-navy);
     }
 
     .card h3 {
@@ -367,7 +374,7 @@
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--teal);
+      color: var(--teal-on-navy);
       display: flex;
       align-items: center;
       gap: 0.4rem;
@@ -492,14 +499,32 @@
     ══════════════════════════════ */
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; margin: 1rem; }
-      .hero-text { padding: 3rem 2rem; }
+      .hero-text { padding: 2rem; border-right: none; }
+      .hero-photo { aspect-ratio: 4 / 3; }
       .about-strip { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 2rem; margin: 0 1rem 1rem; }
       .cards-row { grid-template-columns: 1fr; margin: 0 1rem 1rem; }
       .card { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
       .pubs-strip { padding: 2.5rem 2rem; margin: 0 1rem 1rem; }
       nav, .affiliation-bar { padding: 0 1.5rem; }
       footer { flex-direction: column; gap: 1rem; padding: 2rem; margin: 0 1rem 1rem; }
-      .nav-name { display: none; }
+    }
+
+    /* Phones: name on its own row, menu links on the row below */
+    @media (max-width: 760px) {
+      .affiliation-bar { padding: 0.45rem 1rem; flex-wrap: wrap; justify-content: center; gap: 0 0.35rem; }
+      .affiliation-bar a, .affiliation-bar span { font-size: 0.72rem; letter-spacing: 0.01em; }
+      nav:not(.footer-links) { flex-direction: column; height: auto; padding: 0.55rem 0.5rem 0; }
+      .nav-links { width: 100%; justify-content: center; flex-wrap: wrap; }
+      .nav-links li a { padding: 0 0.45rem; height: 44px; line-height: 44px; font-size: 0.75rem; letter-spacing: 0.04em; }
+      .hero-text { padding: 1.75rem 1.5rem; }
+      .hero-name { font-size: clamp(1.9rem, 9.5vw, 3rem); }
+      footer .footer-links { height: auto; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1.2rem; box-shadow: none; }
+    }
+
+    /* Narrow phones: tighter spacing so the menu stays on one line */
+    @media (max-width: 385px) {
+      .affiliation-bar { padding: 0.45rem 0.5rem; }
+      .nav-links li a { padding: 0 0.3rem; }
     }
   </style>
 </head>
@@ -534,8 +559,7 @@
     <div class="hero-text">
       <p class="hero-eyebrow">Political Scientist &amp; Lecturer</p>
       <h1 class="hero-name">
-        Eran Zaidise<br>
-        <span class="phd">Ph.D.</span>
+        Eran Zaidise <span class="phd">Ph.D.</span>
       </h1>
       <div class="hero-rule"></div>
       <p class="hero-tagline">
@@ -582,6 +606,12 @@
       <h3>Courses &amp; Materials</h3>
       <p>I teach Research Methodology, Political Violence, War Crimes &amp; Genocide, and Introduction to Politics, among other courses. Course materials available to enrolled students.</p>
       <span class="card-arrow">See courses →</span>
+    </a>
+    <a class="card" href="blog.html">
+      <span class="card-tag">Blog</span>
+      <h3>Notes &amp; Reflections</h3>
+      <p>Occasional writing on research, teaching, current events, and the intersections between them.</p>
+      <span class="card-arrow">Read the blog →</span>
     </a>
   </div>
 
