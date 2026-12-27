@@ -518,6 +518,47 @@
       .affiliation-bar { padding: 0.45rem 0.5rem; }
       .nav-links li a { padding: 0 0.3rem; }
     }
+
+    /* ── Gentle motion ──
+       Matches the home page. All movement is off for visitors
+       who ask their device for reduced motion. */
+    .nav-links li a { position: relative; }
+    .nav-links li a::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+      background: var(--teal); transform: scaleX(0); transform-origin: left;
+    }
+    .nav-links li a.active::after { display: none; }
+    .page-banner { position: relative; overflow: hidden; isolation: isolate; }
+    .page-banner::before, .page-banner::after {
+      content: ''; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none;
+    }
+    .page-banner::before { width: 320px; height: 320px; right: -90px; top: -170px; background: var(--sky); opacity: 0.75; }
+    .page-banner::after { width: 190px; height: 190px; right: 210px; bottom: -130px; border: 22px solid var(--sky); opacity: 0.6; }
+
+    @media (hover: hover) {
+      .nav-links li a:hover::after { transform: scaleX(1); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .nav-links li a::after { transition: transform 0.28s ease; }
+      .page-banner > * { animation: rise 0.7s ease backwards; }
+      .page-banner > :nth-child(2) { animation-delay: 0.08s; }
+      .page-banner > :nth-child(3) { animation-delay: 0.16s; }
+      .page-banner > :nth-child(4) { animation-delay: 0.24s; }
+      .page-banner::before { animation: drift 16s ease-in-out infinite alternate; }
+      .page-banner::after { animation: drift 20s ease-in-out infinite alternate-reverse; }
+      .photo-strip img { animation: settle 6s ease-out backwards; }
+
+      .motion .reveal { opacity: 0; }
+      .motion .reveal.in { opacity: 1; animation: rise 0.6s ease var(--wait, 0s) backwards; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print { .motion .reveal { opacity: 1; } }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+    @keyframes drift { to { transform: translate(-40px, 26px); } }
+    @keyframes settle { from { transform: scale(1.07); } }
   </style>
 </head>
 <body>
@@ -787,6 +828,28 @@
     }, { rootMargin: '-80px 0px -60% 0px' });
 
     sections.forEach(s => observer.observe(s));
+  </script>
+
+  <script>
+    // Fade sections in as they are scrolled into view. Without this script everything is simply visible.
+    if ('IntersectionObserver' in window) {
+      const items = document.querySelectorAll('.section-title, .semester-tabs, .semester-panel, .past-course-entry');
+      const seen = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in');
+          seen.unobserve(entry.target);
+        });
+      }, { rootMargin: '0px 0px -30px 0px' });
+      items.forEach(item => {
+        if (item.matches('.stat-box, .area-card, .contact-item, .info-block')) {
+          item.style.setProperty('--wait', Math.min([...item.parentElement.children].indexOf(item), 3) * 0.1 + 's');
+        }
+        item.classList.add('reveal');
+        seen.observe(item);
+      });
+      document.documentElement.classList.add('motion');
+    }
   </script>
 
 </body>
